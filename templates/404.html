@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found · {{ config.title }}{% endblock %}
+
+{% block content %}
+<h1>Page not found</h1>
+<p>That page does not exist. <a href="{{ get_url(path="@/_index.md") }}">Start from the home page</a> or <a href="{{ get_url(path="@/posts/_index.md") }}">browse the posts</a>.</p>
+{% endblock content %}
