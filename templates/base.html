@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <link rel="stylesheet" href="{{ get_url(path="style.css") }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml") }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path="rss.xml") }}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path="favicon.svg") }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ config.extra.site_url }}">FlowSorcery</a>
+  <nav aria-label="Site">
+    <a href="{{ get_url(path="@/posts/_index.md") }}">Posts</a>
+    <a href="{{ get_url(path="@/start-here.md") }}">Start here</a>
+    <a href="{{ config.extra.tutorials_url }}">Tutorials</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+<main class="site-main">
+{% block content %}{% endblock %}
+</main>
+<div class="site-main" id="subscribe">
+  {{<signup action={config.extra.buttondown_embed_url} />}}
+</div>
+<footer class="site-footer">
+  <p>
+    {{ now() | date(format="%Y") }} FlowSorcery · <a href="{{ config.extra.site_url }}">flowsorcery.com</a>
+    {%- if config.extra.github_url %} · <a href="{{ config.extra.github_url }}">GitHub</a>{% endif %}
+    {%- if config.extra.youtube_url %} · <a href="{{ config.extra.youtube_url }}">YouTube</a>{% endif %}
+    {%- if config.extra.discord_url %} · <a href="{{ config.extra.discord_url }}">Discord</a>{% endif %}
+  </p>
+</footer>
+</body>
+</html>

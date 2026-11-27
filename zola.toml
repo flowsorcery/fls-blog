@@ -1,0 +1,34 @@
+base_url = "https://blog.flowsorcery.com"
+title = "FlowSorcery Blog"
+description = "Embedded Rust with Embassy: state machines, async, and firmware that tests on your laptop."
+default_language = "en"
+generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
+generate_sitemap = true
+generate_robots_txt = true
+compile_sass = false
+build_search_index = false
+minify_html = false
+
+[markdown]
+render_emoji = false
+smart_punctuation = true
+insert_anchor_links = "none"
+
+[markdown.highlighting]
+error_on_missing_language = true
+style = "inline"
+theme = "github-dark"
+
+[link_checker]
+internal_level = "error"
+external_level = "warn"
+
+# Owner-set values. The templates hide a link or the form when its value is empty.
+[extra]
+site_url = "https://flowsorcery.com"
+tutorials_url = "https://flowsorcery.com/tutorials"
+github_url = "https://github.com/flowsorcery"
+youtube_url = ""
+discord_url = ""
+buttondown_embed_url = ""

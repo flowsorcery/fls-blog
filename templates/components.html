@@ -1,0 +1,22 @@
+{% component signup(action: string = "") %}
+{% if action %}
+<aside class="signup" aria-label="Newsletter signup">
+  <h2>One post every two weeks</h2>
+  <p>Embedded Rust with Embassy, in your inbox. No spam, and unsubscribe any time.</p>
+  <form action="{{ action }}" method="post">
+    <label for="bd-email">Email address</label>
+    <input id="bd-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="signup-note">Runs on <a href="https://buttondown.com">Buttondown</a>.</p>
+</aside>
+{% endif %}
+{% endcomponent signup %}
+
+{% component post_card(page) %}
+<article class="post-card">
+  <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
+  <p class="post-meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time></p>
+  <p>{{ page.description }}</p>
+</article>
+{% endcomponent post_card %}
