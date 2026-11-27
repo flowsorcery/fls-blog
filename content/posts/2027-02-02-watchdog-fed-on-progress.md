@@ -49,6 +49,7 @@ The loop below is the body of the consumer task, with the channel it reads, the 
 loop {
     let ev = events.receive().await;
     if let Some(step_ev) = translate(ev) {
+        rt.context.last_action = None;
         let snap = rt.step(step_ev);
         dispatch_action(snap.last_action);
     }
@@ -64,7 +65,9 @@ step event. Any other comes back as `None`, and for that trip the
 
 When there is a step event, `rt.step` hands it to the machine and returns
 a snapshot of the result, and `dispatch_action` carries out what the
-machine asked for. Then, on every trip, `wdt.pet()` runs.
+machine asked for. The runtime holds the last action it ran until something
+clears it, so the line before the step clears it: the action in the snapshot
+belongs to this step alone. Then, on every trip, `wdt.pet()` runs.
 
 Note two things about that last line. It is in no timer task and in no
 task that produces events. And it sits outside the `if let`, so the loop
