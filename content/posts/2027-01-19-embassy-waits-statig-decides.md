@@ -1,7 +1,7 @@
 +++
 title = "Embassy waits, statig decides"
 date = 2027-01-19
-description = "Divide a firmware project along one line: who owns time, and who owns decisions. Embassy takes the first, a statechart takes the second."
+description = "An Embassy task waits well and a state machine decides well. Four layers keep the two apart, so device behavior can be read in one place and tested on a laptop."
 [extra]
 source_chapter = "book-1/kdp-project/manuscript/chapters/chapter-04.md"
 source_lines = "80-251"
@@ -192,8 +192,10 @@ and it is layer 4.
 An event that no state matches is fine as well. It takes the `Super`
 route, rises to the root of the chart, and is dropped there, not treated
 as an error. In this listing that route has no traffic yet, because the
-enum holds one event and each state matches it. Whether silence is what
-you want is your call to make on purpose.
+enum holds one event and each state matches it. With a single event in
+the enum, the compiler warns that this arm cannot be reached; it earns
+its place as soon as a second event arrives. Whether silence is what you
+want is your call to make on purpose.
 
 ## One next step
 
