@@ -48,11 +48,11 @@ you make reaches it as one honest `ButtonPressed`, and nothing else does.
 
 ## The settling timer
 
-The task below is written for an Embassy HAL's `ExtiInput` pin type and a channel named `EVENTS`; the event enum and the channel's declaration are left out.
+The task below is written for an Embassy HAL's `ExtiInput` pin type in asynchronous mode (`Async`), and a channel named `EVENTS`; the event enum, the imports, and the channel's declaration are left out.
 
 ```rust,name=button_task.rs
 #[embassy_executor::task]
-async fn button_task(mut button: ExtiInput<'static>) {
+async fn button_task(mut button: ExtiInput<'static, Async>) {
     loop {
         button.wait_for_any_edge().await;
         // let the contact settle
