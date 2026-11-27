@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="290" viewBox="0 0 740 290" font-family="Helvetica, Arial, sans-serif" font-size="16" role="img" aria-label="The wait lives in a producer task; its completion arrives as an event that moves the machine from FastCharge to Trickle">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrow-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="738" height="288" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="24" y="34" fill="#475569" font-size="14" font-weight="700">LAYER 4 · THE MACHINE (no async, no clock)</text>
+  <circle cx="46" cy="94" r="7" fill="#0f172a"/>
+  <line x1="53" y1="94" x2="96" y2="94" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="100" y="68" width="150" height="52" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="175" y="100" text-anchor="middle" fill="#0f172a" font-weight="700">FastCharge</text>
+  <line x1="250" y1="94" x2="466" y2="94" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="358" y="84" text-anchor="middle" fill="#0f172a">ChargeTimerElapsed</text>
+  <rect x="470" y="68" width="150" height="52" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="545" y="100" text-anchor="middle" fill="#0f172a" font-weight="700">Trickle</text>
+
+  <text x="24" y="178" fill="#475569" font-size="14" font-weight="700">LAYER 2 · A PRODUCER TASK (owns the waiting)</text>
+  <rect x="100" y="198" width="520" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+  <text x="360" y="226" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">Timer::after(Duration::from_millis(500)).await;</text>
+  <text x="360" y="250" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">EVENTS.try_send(Event::ChargeTimerElapsed);</text>
+  <line x1="545" y1="198" x2="545" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-up)"/>
+</svg>
