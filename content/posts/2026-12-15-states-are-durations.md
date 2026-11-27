@@ -59,7 +59,7 @@ field.
 
 ## The temptation, in code
 
-The two handlers below sit inside one `#[state_machine]` block, with the
+Each handler below sits inside its own `#[state_machine]` block, with the
 machine and its event enum left out; the broken one needs Embassy's
 `Timer`, so it belongs on a target and not in a host test.
 
