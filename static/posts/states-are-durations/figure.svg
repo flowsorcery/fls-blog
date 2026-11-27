@@ -19,7 +19,7 @@
   <rect x="470" y="68" width="150" height="52" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
   <text x="545" y="100" text-anchor="middle" fill="#0f172a" font-weight="700">Trickle</text>
 
-  <text x="24" y="178" fill="#475569" font-size="14" font-weight="700">LAYER 2 · A PRODUCER TASK (owns the waiting)</text>
+  <text x="620" y="178" text-anchor="end" fill="#475569" font-size="14" font-weight="700">LAYER 2 · A PRODUCER TASK (owns the waiting)</text>
   <rect x="100" y="198" width="520" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
   <text x="360" y="226" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">Timer::after(Duration::from_millis(500)).await;</text>
   <text x="360" y="250" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">EVENTS.try_send(Event::ChargeTimerElapsed);</text>
