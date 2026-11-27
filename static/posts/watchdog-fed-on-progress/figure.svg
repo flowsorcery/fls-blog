@@ -29,10 +29,10 @@
   <rect x="270" y="180" width="322" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
   <text x="284" y="200" fill="#166534" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">wdt.pet(); // forward progress</text>
 
-  <line x1="600" y1="195" x2="622" y2="195" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-pet)"/>
-  <text x="611" y="185" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">pet</text>
-  <rect x="626" y="171" width="90" height="48" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-  <text x="671" y="201" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">watchdog</text>
+  <line x1="600" y1="195" x2="636" y2="195" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-pet)"/>
+  <text x="618" y="185" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">pet</text>
+  <rect x="640" y="171" width="90" height="48" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="685" y="201" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">watchdog</text>
 
   <line x1="48" y1="238" x2="176" y2="238" stroke="#dc2626" stroke-width="3"/>
   <text x="24" y="266" fill="#b91c1c" font-size="14" font-weight="700">Never pet from a driver task: it cannot see whether the loop is alive.</text>
