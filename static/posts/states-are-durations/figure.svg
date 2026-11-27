@@ -23,5 +23,5 @@
   <rect x="100" y="198" width="520" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
   <text x="360" y="226" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">Timer::after(Duration::from_millis(500)).await;</text>
   <text x="360" y="250" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">EVENTS.try_send(Event::ChargeTimerElapsed);</text>
-  <line x1="545" y1="198" x2="545" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-up)"/>
+  <line x1="175" y1="198" x2="175" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-up)"/>
 </svg>
