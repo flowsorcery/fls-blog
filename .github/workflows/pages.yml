@@ -1,8 +1,6 @@
 name: Publish the blog
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
