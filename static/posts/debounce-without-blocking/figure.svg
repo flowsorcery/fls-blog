@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="250" viewBox="0 0 740 250" font-family="Helvetica, Arial, sans-serif" font-size="16" role="img" aria-label="A bouncing button signal. The quiet window restarts at every edge, and when it finally completes the producer sends one ButtonPressed event">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="738" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="24" y="34" fill="#475569" font-size="14" font-weight="700">THE PIN, SEEN BY THE PRODUCER TASK</text>
+  <text x="66" y="62" fill="#64748b" font-size="14">high</text>
+  <text x="66" y="156" fill="#64748b" font-size="14">low</text>
+
+  <polyline points="100,72 150,72 150,148 162,72 174,148 188,72 198,148 210,72 220,148 700,148"
+            fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="186" y="62" text-anchor="middle" fill="#b45309" font-size="14" font-weight="700">bounce</text>
+
+  <rect x="162" y="170" width="56" height="18" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <rect x="188" y="170" width="56" height="18" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <rect x="220" y="170" width="56" height="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="262" y="205" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">20 ms with no edge: stable</text>
+  <text x="262" y="228" text-anchor="middle" fill="#64748b" font-size="14">Each edge restarts the quiet window.</text>
+
+  <polyline points="276,168 276,105 290,105" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="292" y="88" width="204" height="34" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+  <text x="394" y="111" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">Event::ButtonPressed</text>
+  <text x="520" y="111" fill="#475569" font-size="15">one event per press</text>
+</svg>
