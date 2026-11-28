@@ -58,7 +58,8 @@ again after your edit pass:
     python3 marketing/tools/check_post.py /path/to/fls-blog/content/posts/<date>-<slug>.md
 
 It prints `OK <path>: <n> prose words`, or one `FAIL` line per rule the post
-breaks, each naming the line.
+breaks. The placeholder and spelling lines name the line they refer to; the
+others do not.
 
 ### Code blocks
 
@@ -92,8 +93,8 @@ Nothing here happens by itself. Each step is the owner's.
    Source, to GitHub Actions.
 4. On that page, under Custom domain, enter `blog.flowsorcery.com`. There is
    no `CNAME` file: a custom workflow ignores one.
-5. Under Actions, re-run the failed run of "Publish the blog". Its build job
-   passed before Pages was enabled. Its deploy job could not.
+5. Under Actions, re-run the latest run of "Publish the blog". Its build job
+   passes. Its deploy job fails, and does until Pages is enabled.
 6. Point `blog.flowsorcery.com` at GitHub Pages with a CNAME record whose
    value is `flowsorcery.github.io`.
 7. Confirm the result:
@@ -101,6 +102,10 @@ Nothing here happens by itself. Each step is the owner's.
        gh run list -R flowsorcery/fls-blog --limit 1                   # success
        curl -sI https://blog.flowsorcery.com/ | head -1                 # HTTP/2 200
        curl -s https://blog.flowsorcery.com/ | grep -c 'class="signup"'  # 1
+
+8. Update two rows in the hub, which until then say the repository is private
+   and the site not live: the Blog row of `AGENTS.md` and the `fls-blog` row
+   of `GLOSSARY.md`. Commit the change in the hub.
 
 The private working files (the calendar, the newsletter issues, the social
 queue) are not in this repository.
