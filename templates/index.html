@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% block social %}{{<social title={section.title} description={section.description} url={section.permalink} site={config.title} />}}{% endblock %}
+
 {% block content %}
 <section class="hero">
   <h1>{{ section.title }}</h1>
@@ -13,7 +15,7 @@
   {% if posts.pages | length > 0 %}
     {% for page in posts.pages %}{{<post_card page />}}{% endfor %}
   {% else %}
-    <p>No posts yet. <a href="#subscribe">Subscribe</a> and the first one reaches your inbox.</p>
+    <p>No posts yet.{% if config.extra.buttondown_embed_url %} <a href="#subscribe">Subscribe</a> and the first one reaches your inbox.{% endif %}</p>
   {% endif %}
 </section>
 {% endblock content %}

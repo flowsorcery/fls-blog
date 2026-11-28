@@ -2,12 +2,30 @@
 
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
 {% block description %}{{ page.description }}{% endblock %}
+{% block social %}
+  {# A post declares its 1200x630 social card in [extra] as `card`. A page without one, such as Start
+     here or a post that has no card yet, gets a text card. Reading the declared file's size is what
+     makes a missing or unreadable card fail the build: get_url alone does not look for the file. #}
+  {# Zola ends a page's components with the page itself: a post's are ["posts", "<slug>"] and Start
+     here's is ["start-here"]. So a post has more than one. #}
+  {% set is_post = page.components | length > 1 %}
+  {% set card = "" %}
+  {% set card_width = 0 %}
+  {% set card_height = 0 %}
+  {% if page.extra.card %}
+    {% set card_size = get_image_metadata(path=page.extra.card) %}
+    {% set card = get_url(path=page.extra.card) %}
+    {% set card_width = card_size.width %}
+    {% set card_height = card_size.height %}
+  {% endif %}
+  {{<social title={page.title} description={page.description} url={page.permalink} kind={"article" if is_post else "website"} site={config.title} image={card} image_alt={page.description} image_width={card_width} image_height={card_height} />}}
+{% endblock social %}
 
 {% block content %}
 <article class="post">
   <header class="post-header">
     <h1>{{ page.title }}</h1>
-    {% if page.date %}<p class="post-meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time></p>{% endif %}
+    {% if page.date %}<p class="post-meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time></p>{% endif %}
   </header>
   {{ page.content | safe }}
 </article>
