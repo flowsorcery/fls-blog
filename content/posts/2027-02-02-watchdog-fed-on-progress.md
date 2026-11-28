@@ -1,14 +1,15 @@
 +++
 title = "A watchdog fed on forward progress"
 date = 2027-02-02
-description = "A watchdog fed by a timer task keeps petting after the machine has stalled. Feed it from the loop that can see the machine making progress."
+description = "A timer task keeps petting the watchdog after the machine has stalled. Pet it from the loop that can see the machine making progress."
 [extra]
 source_chapter = "book-1/kdp-project/manuscript/chapters/chapter-14.md"
 source_lines = "30-160"
+card = "posts/watchdog-fed-on-progress/card.png"
 +++
 
-Your microcontroller carries a countdown timer that your firmware does
-not control. It runs on its own oscillator, so it keeps counting whether
+Your microcontroller carries a countdown timer that your firmware
+cannot stop. It runs on its own oscillator, so it keeps counting whether
 your code is running or stuck, and when it reaches zero it resets the
 chip. That is the hardware watchdog. All your firmware owes it is a pet,
 also called a feed, before the count runs out.
@@ -38,8 +39,9 @@ stands in the way of the reset.
 
 So a watchdog you would ship is fed by what the brain does, not by a
 clock. Its forward progress is an event handled or a state changed. Both
-happen in one place, the loop that runs the machine, and that is where
-the pet belongs.
+happen in one place, the loop that runs the machine. Call it the
+supervisor loop: it sits above the tasks that feed it. That is where the
+pet belongs.
 
 ## Two honest places to pet
 
@@ -65,9 +67,10 @@ step event. Any other comes back as `None`, and for that trip the
 
 When there is a step event, `rt.step` hands it to the machine and returns
 a snapshot of the result, and `dispatch_action` carries out what the
-machine asked for. The runtime holds the last action it ran until something
-clears it, so the line before the step clears it: the action in the snapshot
-belongs to this step alone. Then, on every trip, `wdt.pet()` runs.
+machine asked for. The machine's runtime, `rt`, holds the last action it
+ran until something clears it, so the line before the step clears it: the
+action in the snapshot belongs to this step alone.
+Then, on every trip, `wdt.pet()` runs.
 
 Note two things about that last line. It is in no timer task and in no
 task that produces events. And it sits outside the `if let`, so the loop
@@ -101,7 +104,7 @@ fed, because that reset is what has to trigger the rollback.
 Whichever you choose, prove it. A watchdog you have never seen fire is a
 guess. Put a deliberate fault in the build you run on the bench: hold
 the user button down for 1.5 seconds, and the loop withholds its pet. It
-goes on receiving events, and it withholds the pet and nothing else. The
+goes on receiving events, and it withholds only the pet. The
 chip resets inside 8 seconds, and the cause is in the log at the next
 boot. That is the chain you depend on, seen working.
 
@@ -121,8 +124,8 @@ clears the worst case with close to two seconds to spare.
 
 The hardware puts a ceiling on the window, and it differs from one chip
 to the next. The watchdog on an STM32U545 takes up to about 131 seconds.
-On a Pico 2 W it takes about 16.7 seconds, the tightest of the three, and
-on the RP2040, the chip before it, half that, about 8.4 seconds. On an
+On a Pico 2 W it takes about 16.7 seconds, and on the RP2040, the chip
+before it, half that, about 8.4 seconds. On an
 ESP32-S3 it takes more than 60. Eight seconds fits under all of them, on
 the RP2040 by a whisker, so look up the ceiling of your own chip.
 
@@ -134,15 +137,18 @@ policy.
 
 > **Rule: feed the watchdog from the one place that can see all the progress that matters.** Pet it from the loop that runs the machine, or when the machine changes state. Never from inside one driver task.
 
+The figure below shows the arrangement the rule describes. Three driver
+tasks, for a button, a timer and a sensor, sit in layer 2, where the
+producers belong. They send their events to the supervisor loop, which
+consumes the channel in layer 3.
+
 ![Three driver tasks feed events to the supervisor loop, and only the supervisor loop pets the watchdog]({{ get_url(path="posts/watchdog-fed-on-progress/figure.svg") }})
 
-The figure above shows the arrangement the rule describes. Three driver
-tasks, for a button, a timer and a sensor, send their events to the
-supervisor loop. That loop takes each event in turn, steps the machine,
-carries out the action, and at the end of each pass it pets the watchdog.
-It is the only task that does: none of the three drivers has a path to
-the watchdog, the timer task included. A timer task is a good source of
-events and a blind source of pets.
+That loop takes each event in turn, steps the machine, carries out the
+action, and at the end of each pass it pets the watchdog. It is the only
+task that does: none of the three drivers has a path to the watchdog, the
+timer task included. A timer task is a good source of events and a blind
+source of pets.
 
 So the watchdog follows the loop. When the loop stops, the petting stops
 with it.
