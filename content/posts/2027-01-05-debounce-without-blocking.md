@@ -5,14 +5,15 @@ description = "Mechanical contacts rattle. Filter the bounce where the physics i
 [extra]
 source_chapter = "book-1/kdp-project/manuscript/chapters/chapter-07.md"
 source_lines = "123-183"
+card = "posts/debounce-without-blocking/card.png"
 +++
 
 You press a button once. The pin says so several times. For several
 milliseconds the contact has not settled yet: the pin reads high, then
 low, then high again, and it comes to rest only when the contact does.
 Forward each of those transitions as an event, and your one tap reaches
-the machine as a burst of duplicates: several events where you meant to
-send one.
+your state machine as a burst of duplicates: several events where you
+meant to send one.
 
 The fix is to debounce the input, and the first question is where that
 work lives. This post keeps the timing out of the state machine and puts
@@ -44,7 +45,7 @@ the contact settle, the threshold, and the direction of the edge it waits
 for. The machine's side holds the meaning of what was read.
 
 Keep to that division and the machine never hears the rattle. Each press
-you make reaches it as one honest `ButtonPressed`, and nothing else does.
+you make reaches it as one honest `ButtonPressed`, and no rattle does.
 
 ## The settling timer
 
@@ -81,7 +82,7 @@ on the `EVENTS` channel. A release settles high, so the same loop sends
 nothing for a release.
 
 Then `loop` takes the task back to the first line. That is the whole
-filter: four statements beside the pin and none of them in the machine.
+filter: four statements beside the pin.
 The 20 ms sits with the hardware it describes, and one event per press
 comes out the other side.
 
@@ -97,6 +98,10 @@ The single wait is not the whole story, though. It makes a promise about
 time, and the next listing tightens it.
 
 ## The stable variant
+
+The listing below is the second way to write the producer. Its first line
+waits for an edge, as before, and it then loops until 20 ms pass with no
+edge:
 
 ```rust,name=stable_debounce.rs
 use embassy_futures::select::{select, Either};
@@ -151,8 +156,7 @@ the one that ran its full 20 ms. The arrow at its right end is the event:
 
 So the two listings differ by one phrase. In the first, the task waited
 20 ms. In the second, the pin was stable for 20 ms. When a bounce is
-short, the two phrases describe the same wait. When a bounce is long,
-they do not.
+short, the two come out the same. When a bounce is long, they do not.
 
 ## Which one to use
 
@@ -167,18 +171,17 @@ enough, and 20 ms of quiet is what you need.
 You will not know which kind you have until you measure. Do not guess at
 the bounce. Put a logic analyzer on the pin, and compare both versions on
 it. The trace settles the choice: a bounce that is over well inside the
-20 ms needs the first listing, and one that runs past it needs the
-second.
+20 ms calls for the first version, and one that runs past it calls for
+the second.
 
 Either way, the machine hears the same thing: one `Event::ButtonPressed`
 on the `EVENTS` channel, whichever version sent it. A measurement that
 moves you from one version to the other, or changes the 20 ms, changes
 the producer and nothing else.
 
-That is the case for keeping the timer out of the machine. The bounce is
-the switch's, and observing the switch is the producer's job. What
-crosses the channel is one event for one press, and the machine is left
-with the one question it should be asked: what a press means.
+That is the case for keeping the timer out of the machine. What crosses
+the channel is one event for one press, and the machine is left with the
+one question it should be asked: what a press means.
 
 ## One next step
 
