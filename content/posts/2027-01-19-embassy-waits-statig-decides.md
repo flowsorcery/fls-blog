@@ -5,6 +5,7 @@ description = "An Embassy task waits well and a state machine decides well. Four
 [extra]
 source_chapter = "book-1/kdp-project/manuscript/chapters/chapter-04.md"
 source_lines = "80-251"
+card = "posts/embassy-waits-statig-decides/card.png"
 +++
 
 Every firmware project grows to the point where you have to say who does
@@ -160,9 +161,8 @@ would share go inside it. Each method in the `impl Blinky` block tagged
 `#[state]` is one state: a plain method with a single `match` in it,
 returning one of three things. `Transition` moves to another state.
 `Super` passes the event up to a parent state. `Handled` keeps the event
-to itself, and nothing changes. The macro does the rest out of sight: it
-generates a `State` enum, and `handle` calls whichever variant is
-current.
+to itself, and nothing changes. The macro generates the `State` enum. The
+crate's `handle` then calls whichever variant is current.
 
 `Blinky::default().state_machine()` creates the machine in its starting
 state, then `sm.handle(&Event::TimerElapsed)` hands it one event.
@@ -170,8 +170,8 @@ state, then `sm.handle(&Event::TimerElapsed)` hands it one event.
 The old way to write a blinker keeps a boolean flag, which says what is
 true at some moment, and any function can write to it from anywhere. The
 machine instead answers where the device is, and it answers with a name:
-`sm.state()` returns `led_on` or `led_off`. Nothing changes that answer
-but a transition from one to the other.
+`sm.state()` returns the `State` enum: `State::LedOn` or `State::LedOff`.
+Nothing changes that answer but a transition from one to the other.
 
 Nothing blinks yet: the machine has no pin to write and no timer to
 read. The timer task sending `TimerElapsed` is layer 2 in the figure,
@@ -189,13 +189,13 @@ The meaning of a press is settled by the machine, in whatever state it
 is in, and not by the producer that reported it. Policy has one home,
 and it is layer 4.
 
-An event that no state matches is fine as well. It takes the `Super`
+An event that no state matches does no harm either. It takes the `Super`
 route, rises to the root of the chart, and is dropped there, not treated
 as an error. In this listing that route has no traffic yet, because the
 enum holds one event and each state matches it. With a single event in
-the enum, the compiler warns that this arm cannot be reached; it earns
-its place as soon as a second event arrives. Whether silence is what you
-want is your call to make on purpose.
+the enum, the compiler warns that the two `_ => Super` arms cannot be
+reached; they earn their place as soon as a second event arrives. Whether
+you turn that warning off is your call to make on purpose.
 
 ## One next step
 
