@@ -1,11 +1,13 @@
 +++
 title = "Start here"
-description = "Where to begin with FlowSorcery: five free tutorials that run in the browser."
+description = "Where to begin with FlowSorcery: five free tutorials."
 path = "start-here"
 +++
 
-These five tutorials run in the browser and cost nothing. They build on each
-other, so read them in order.
+These five tutorials are free to read and build on each other, so read them in
+order. The hands-on steps use the tools on this site: the compiler and Studio
+ask for a free account, and the fifth tutorial previews tools on the Maker
+plan.
 
 1. [The 4-Layer Architecture: Async Waits, State Machines Decide](https://flowsorcery.com/tutorials/4-layer-architecture)
 2. [Your First .smct Statechart Build](https://flowsorcery.com/tutorials/first-smct-build)
