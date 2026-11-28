@@ -16,8 +16,7 @@ Its front matter looks like this:
     date = 2026-12-15
     description = "A state handler that waits breaks three guarantees at once. The fix is one producer task and one event."
     [extra]
-    source_chapter = "book-1/kdp-project/manuscript/chapters/chapter-07.md"
-    source_lines = "27-121"
+    source_chapter = "Volume 1, Chapter 7"
     card = "posts/states-are-durations/card.png"
     +++
 
@@ -51,15 +50,7 @@ A `card` line whose file is missing fails the build.
 
 ### Check a post
 
-The checker lives in the hub, not here: `marketing/tools/check_post.py` in
-`fls-workspace`. Run it on the post before you open its pull request, and
-again after your edit pass:
-
-    python3 marketing/tools/check_post.py /path/to/fls-blog/content/posts/<date>-<slug>.md
-
-It prints `OK <path>: <n> prose words`, or one `FAIL` line per rule the post
-breaks. The placeholder and spelling lines name the line they refer to; the
-others do not.
+Run the post quality checker before opening a pull request and again after your edit pass to verify word count, voice, spelling, and zero leftover placeholders.
 
 ### Code blocks
 
