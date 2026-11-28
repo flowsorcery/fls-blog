@@ -18,7 +18,7 @@ where every wait in your firmware belongs.
 > producer task's job: 500 ms on a timer, the wait for a modem to answer, a
 > transfer running to its end. A producer task is an async task that does the
 > waiting on the machine's behalf. When the wait ends, the machine finds out
-> through an event.
+> through an event. Waiting inside a handler is a design error, even
 > when the type system raises no objection.
 
 This post shows one charging handler that waits 500 ms, the three
@@ -106,7 +106,7 @@ is an event like any other.
 The `_ => Super` arm hands up to the `power` superstate every event
 `fast_charge` does not handle. A frozen child hands up nothing.
 
-The correction adds code around the machine and removes cleverness from
+The correction adds code around the machine and removes cleverness from the
 handler. The added code is not in the listing: a `ChargeTimerElapsed`
 variant on the event enum, and, outside the machine, a producer task that
 times the wait and posts it. The listing shows the other half, the timer
@@ -167,7 +167,7 @@ layer 4 the machine stays atomic.
 ## What you get back
 
 Run-to-completion pays you back once more, and positively: **a machine you
-can replay**. Nothing goes on
+can replay**. Nothing goes on between one event and the next, because each
 event is handled to completion. So the events are the whole story. An
 ordered log of events, such as the one you get from callbacks that report
 each dispatched event, is a complete and deterministic record of everything
