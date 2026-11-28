@@ -2,7 +2,7 @@
 
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
 {% block description %}{{ section.description }}{% endblock %}
-{% block social %}{{<social title={section.title} description={section.description} url={section.permalink} site={config.title} />}}{% endblock %}
+{% block social %}{% set summary = section.description if section.description else "" %}{{<social title={section.title} description={summary} url={section.permalink} site={config.title} />}}{% endblock %}
 
 {% block content %}
 <h1>{{ section.title }}</h1>

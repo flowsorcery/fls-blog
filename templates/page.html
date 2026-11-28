@@ -18,7 +18,10 @@
     {% set card_width = card_size.width %}
     {% set card_height = card_size.height %}
   {% endif %}
-  {{<social title={page.title} description={page.description} url={page.permalink} kind={"article" if is_post else "website"} site={config.title} image={card} image_alt={page.description} image_width={card_width} image_height={card_height} />}}
+  {# A page with no description arrives as null, which the `default` filter leaves alone, so the
+     text is chosen here. Such a page gets a card with an empty description. #}
+  {% set summary = page.description if page.description else "" %}
+  {{<social title={page.title} description={summary} url={page.permalink} kind={"article" if is_post else "website"} site={config.title} image={card} image_alt={summary} image_width={card_width} image_height={card_height} />}}
 {% endblock social %}
 
 {% block content %}

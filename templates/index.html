@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block social %}{{<social title={section.title} description={section.description} url={section.permalink} site={config.title} />}}{% endblock %}
+{% block social %}{% set summary = section.description if section.description else "" %}{{<social title={section.title} description={summary} url={section.permalink} site={config.title} />}}{% endblock %}
 
 {% block content %}
 <section class="hero">
