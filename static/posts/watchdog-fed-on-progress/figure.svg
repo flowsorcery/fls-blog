@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="304" viewBox="0 0 740 304" font-family="Helvetica, Arial, sans-serif" font-size="16" role="img" aria-label="Three driver tasks feed events to the supervisor loop, and only the supervisor loop pets the watchdog">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrow-pet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="738" height="302" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="24" y="34" fill="#475569" font-size="14" font-weight="700">DRIVER TASKS · LAYER 2</text>
+  <rect x="24" y="48" width="176" height="44" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="112" y="76" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">button_task</text>
+  <rect x="24" y="104" width="176" height="44" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="112" y="132" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">timer_task</text>
+  <rect x="24" y="160" width="176" height="44" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="112" y="188" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">sensor_task</text>
+  <line x1="200" y1="128" x2="256" y2="128" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="228" y="118" text-anchor="middle" fill="#0f172a" font-size="14">events</text>
+
+  <text x="262" y="34" fill="#475569" font-size="14" font-weight="700">SUPERVISOR LOOP · LAYER 3</text>
+  <rect x="262" y="48" width="338" height="192" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+  <text x="276" y="74" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">let ev = events.receive().await;</text>
+  <text x="276" y="98" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">if let Some(step_ev) = translate(ev) {</text>
+  <text x="307" y="122" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">rt.context.last_action = None;</text>
+  <text x="307" y="146" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">let snap = rt.step(step_ev);</text>
+  <text x="307" y="170" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">dispatch_action(snap.last_action);</text>
+  <text x="276" y="194" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">}</text>
+  <rect x="270" y="204" width="322" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="284" y="224" fill="#166534" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">wdt.pet(); // forward progress</text>
+
+  <line x1="600" y1="219" x2="636" y2="219" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-pet)"/>
+  <text x="618" y="205" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">pet</text>
+  <rect x="640" y="195" width="90" height="48" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="685" y="225" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">watchdog</text>
+
+  <line x1="48" y1="262" x2="176" y2="262" stroke="#dc2626" stroke-width="3"/>
+  <text x="24" y="290" fill="#b91c1c" font-size="14" font-weight="700">Never pet from a driver task: it cannot see whether the loop is alive.</text>
+</svg>
